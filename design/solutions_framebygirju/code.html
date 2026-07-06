@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Industries | FRAMEBYGIRJU AI Software Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#455064",
+                        "on-secondary-fixed-variant": "#5600ca",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "tertiary-container": "#5d687d",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed": "#23005c",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed": "#d8e3fb",
+                        "outline-variant": "#c3c5d9",
+                        "on-primary-fixed": "#001551",
+                        "on-tertiary-fixed": "#111c2d",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#bcc7de",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#004dea",
+                        "on-surface": "#191c1e",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "outline": "#737688",
+                        "background": "#f7f9fb",
+                        "secondary-container": "#6e04ff",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#dde8ff",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#434656",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#e9ddff",
+                        "primary-container": "#0055ff",
+                        "on-secondary-container": "#ddcdff",
+                        "on-primary": "#ffffff",
+                        "primary": "#0041c8",
+                        "on-error-container": "#93000a",
+                        "surface": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "on-primary-container": "#e3e6ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#5300c4",
+                        "on-primary-fixed-variant": "#0039b3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "32px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "container_max": "1280px",
+                        "section": "96px",
+                        "xs": "8px",
+                        "xl": "48px",
+                        "sm": "16px",
+                        "xxl": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "display-xl": ["Manrope"],
+                        "code-sm": ["JetBrains Mono"],
+                        "headline-md": ["Manrope"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 85, 255, 0.08);
+        }
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #0055ff 0%, #5300c4 100%);
+            transition: all 0.3s ease;
+        }
+        .primary-gradient-btn:hover {
+            filter: saturate(1.2) brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 85, 255, 0.2);
+        }
+        .isometric-icon-container {
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 glass-nav border-b border-outline-variant/30 shadow-sm">
+<div class="max-w-container_max mx-auto px-lg py-sm flex justify-between items-center">
+<div class="flex items-center gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white text-xl">F</span>
+                    FRAMEBYGIRJU
+                </span>
+</div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-xl">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Services</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md" href="#">Solutions</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Portfolio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Process</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Resources</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="primary-gradient-btn text-white px-md py-xs rounded-lg font-body-md font-semibold flex items-center gap-2">
+                    Get Started
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-xxl">
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-section px-lg">
+<div class="max-w-container_max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-xl items-center relative z-10">
+<div class="space-y-md">
+<div class="inline-flex items-center gap-2 px-sm py-1 bg-primary-container/10 border border-primary/20 rounded-full text-primary font-label-caps tracking-widest text-[10px] uppercase">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                        Industry Solutions
+                    </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface max-w-xl">
+                        AI-Powered Solutions Across <span class="text-primary">Every Industry</span>
+</h1>
+<p class="text-body-lg text-on-surface-variant max-w-lg">
+                        We deploy custom-engineered AI frameworks that solve sector-specific challenges. From healthcare precision to retail automation, our studio builds the tools of tomorrow, today.
+                    </p>
+<div class="flex flex-wrap gap-md pt-md">
+<button class="primary-gradient-btn text-white px-xl py-md rounded-xl font-body-md font-bold flex items-center gap-2">
+                            Book a Free Consultation
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border border-outline-variant hover:border-primary px-xl py-md rounded-xl font-body-md font-semibold text-on-surface transition-all">
+                            View Case Studies
+                        </button>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute -bottom-20 -left-20 w-80 h-80 bg-secondary/10 blur-[100px] rounded-full"></div>
+<img class="w-full h-auto drop-shadow-2xl" data-alt="A high-fidelity 3D isometric scene depicting a sprawling futuristic digital city with interconnected nodes. Each node represents a different industrial sector—a glowing hospital, a smart factory, and a digital retail hub—all bathed in clinical white lighting with electric blue and deep purple data streams flowing between them. The style is clean, expensive, and minimalist with significant whitespace, echoing a modern AI software studio aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHRHnvJcQoS06_ZrNUnTbcJOVvmMyoseW9Q9xmEANgzCGplIQd9EYfptZdOP3KwsgzufY31QfQ5hk5q7NaGu_Fu41dUOD8qXL2MlaNrbGz4HSxj_Qvxt7L5I1Xsizdp98GDBCvobX9ZIpYoeEFFGpEDxQZyb5pZ_g74dQEXpw8EOpif3BXeaP69lgb1tXKEnWvPzdituXLOIK4GSlg1yt83vbk2kXdN65sy3THJlTObkQKRpY7w6V1u513EJFtnLMwiCHm_PqIyng"/>
+</div>
+</div>
+</section>
+<!-- Industry Bento Grid -->
+<section class="py-section bg-surface-container-low px-lg">
+<div class="max-w-container_max mx-auto">
+<div class="text-center mb-xxl">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Our Expertise Spans Global Markets</h2>
+<p class="text-body-md text-on-surface-variant max-w-2xl mx-auto">Select your sector to explore how our AI integration services can optimize your specific workflows and drive unprecedented growth.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-md">
+<!-- Healthcare -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A detailed 3D isometric icon of a futuristic medical scanner with a floating digital cross and DNA helix. The style is clinical, featuring high-key lighting, soft shadows, and a palette of sterile white with vibrant electric blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8N0mrupHHj_lbr5c3-64IRf3-sthwNCKiqvJ3mMobCE_UYADzey_lGuhDun8DspK_umMrjZ5PsmsK2J_k6PNhYVAnO6DTu8hkw0kaMBNNGtd3pyG4_O8g4ydOVCijxvoqtq42XCHhZU7WJxJYwBIXuj2QhY9Sfsqia2OeUYq5KZfP2u_thJNHGTTJbL8aetYeWQCTg4Jk2W8UPEdnXQLiTweD9IKSZo8VwDTsDx8JrhMxHKA1wg2S6IvRun7TZLRT1LG4TP5WB78"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Healthcare</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Precision diagnostics and patient management systems driven by deep learning algorithms.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Education -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A minimalist 3D isometric icon of an open book with glowing holographic data floating above it, representing digital knowledge transfer. The lighting is soft and modern, utilizing white, slate grey, and primary blue colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwpaSdKzQd3v3TvNaltb-Z1Y4k63Rk-zmegpx2dzcGZ5xCQWljxI-C1l6_ZdMK5Gi0m_hwYrcCUGUzgmPtPDcfY_xquoEBfW-ubLg452VKMpcrGTVpBJG3D1ZhzFOUekCgfWVao5DG2kP7H29TofH6TxH10PjJE6LfRPOcM7NmJ53Axe-w1I-EWe722loz36QEzbL_AiLsibf1x0GanW3kzyihQ9CIUpdaZ2DEEq_YOFpN0gCJdiENaG_3Ty-yq1FW1iJS7hbYeDE"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Education</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Adaptive learning platforms that personalize curriculum delivery based on student performance.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Restaurants -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="An isometric 3D representation of a futuristic digital tablet showing a smart menu and a cloche. The aesthetic is clean and professional with soft ambient occlusion and a sophisticated blue-to-white gradient." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW4WPe3EX4G96RfMfoLpJ8fl4fzYn3bXE3U37ZeqieVl7hlJj7dF9VjGZcSk9z2x6pjymvqZZAjbNlc_D1KfCiHtX3wHJwOtNPSfLuw7O9W58LbSfHlosDRVJ_R8Cy0XE2TCPhxwS7fmLGA-JX7ChEC9vdOqdIBl6dMN-LtbTOoHleqicwpcVu2l2bOCC61j4qMxbBSK7lxGpzZVR_BZxKf6hUmGKmktX_di91AwZ2oAeAbgK0ZHVcu99mYP_ZVNNxUm10zghbaO0"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Restaurants</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Predictive inventory management and automated guest reservation systems for high-volume dining.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Gyms -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A 3D isometric icon of a sleek smartwatch with a glowing heart rate graph and a minimalist dumbbell. The lighting is dramatic but clean, emphasizing a high-tech fitness feel with vibrant purple accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi5s47aIf3RcxjmqO-zTOOR8YW9_nejhUzPlkZiFfXM0-Q4bYLLD18jaYvhLHaB5Qca2P_YfQTV9Zl_-VaN1akeR8CErzZCszv63hAiN3btk1FsTqXI4yuGo5U1wQPrOTNKndBCMFcEmj5Xb2K6iZF0uotfu1ODD6pfO7yR5tr4tTLers2BA5aUhqjbvLK_utxrZC5RYRf1q82Xey-kCoCfKjO7pVjfua_fO0Kyw86Q0X735yC6zdfkN8oahDb6VrvWlyH7Ry9JVI"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Gyms</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">AI coaching assistants and retention-focused membership analytics for fitness enterprise hubs.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Hotels -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="An isometric 3D building icon representing a luxury hotel with a digital keycard hovering beside it. The style is premium, focusing on sharp edges, glass textures, and a calm, expensive blue lighting scheme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2AkX9QNznpndduBXhmASlmMq0z-ZnOKDnwh788bpjOFhYZuoLviVEKMM_L_kOAsmzeBOG1itxW06f_041hKGXmhQOXoVcQj5G51ucHWLzjc3fKOGvSesCyZzRpxlyTDxh3N0-50pZZhNnTcWmL7GvcCx5CiqOCCVfMaatKAZ1bkk-j-KYM96Uic5uJ8cUgrm-ndN4hNHiJ_Wxr3aEx4U6E044sgFgvFeG7oKaieyDXLEv9ggwbTBSjatNAauos3ZTnO9WFA-FZ64"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Hotels</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Hyper-personalized guest experiences and revenue optimization engines for the hospitality sector.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Real Estate -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A 3D isometric house icon with a digital magnifying glass inspecting it, symbolizing property valuation. The aesthetic is clean and corporate, featuring a palette of white, grey, and deep slate blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCae4Ao0DTTkXuuvjbTjwi9VPS1-E_7P3o0V9izolCzbktcHHJRjgYGRO1RU6NNshidv96mr2yXkKaeoPSAUl7zJE7_RvFtPjC1yiS9uv9jpMdVvC6ZOMPckhR33uYTijXt_6d46rl9jBK5yXqWtsYhQ__SYpTm3D8Zy5d7bjsyg4f3eVQrjf4wcr2lhxk_PfLpugLIyOJ3YUm6WZMT4qAL421-hbaNHaO938lzk4oSeckFYAvSPlnZcGRJADK1T-D0NX2Hz98gW4Q"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Real Estate</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Algorithmic property valuation and virtual touring experiences powered by computer vision.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Manufacturing -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A 3D isometric robotic arm working on a digital assembly line. The visual style is industrial yet clean, using high-contrast lighting and a sophisticated blue-and-white metallic palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw4BPOJeA8J_O4HGEGKe7vohA2u9gLv-cOwRIIET3h71Mg4TuT5SaAL_w9ENbndanvasvUB0dx06puBe-41pteE11TcfougM2PelCLORi9DQUXxjvbQivDjc6ZhDWOaUl9Q7jwoNMckNVSuWRTiuincKypnxeYQ6F43bfKEHMPzbBB5zNTxoYwp6W_gngJ5_kduXtfdBjn_Hu18M32omOkj7HeZ2gsonZWnHXdwRCuHWENKxC5k9_-wnt9iW-amQj80BjaruzlRWo"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Manufacturing</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Predictive maintenance and supply chain orchestration via IoT-integrated AI nodes.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- NGOs -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A minimalist 3D isometric globe being cradled by digital nodes, representing social impact. The lighting is optimistic and warm, with soft white and gentle primary blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGGWyBSHHYUnMu3ScTSoFj0lpvXidzqK2HX1inIGlLCCHSCXYoaDeFqsjzJXaEn4ceYpTzWCMMaRa2vHMhOwucYqyjwpzMJk4B9QX4StY011zm7fT2PDoTMVFO0102wC3pUistcKEFNwS9DUs23GFQNP39qy2p9Kukvzo-lX9UVBPSgl9eX7a2rCW1Tpq36UTlMzJKYiTOoFv6Yz2f31KJ4YkR5hCKUrcllwRwL-FDiNGS7ZbUS9r_K2n7-q0025rrFWTTugGz4K8"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">NGOs</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Automated donor outreach and impact measurement tools to maximize mission effectiveness.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Law Firms -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="An isometric 3D gavel with a digital scroll showing code-like text. The aesthetic is formal and serious, emphasizing stability through a clinical white and deep charcoal palette with soft glows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpM8wjKWmVNN89iVCtjN_ypojb32CHABH3SWp7dUdbdzk_gCXozHJSyApZApqwf3eKOLjfmqZzsys91qJE2k3e9pRVe98dKrailbrKijI5XehpOcURzneOtCGrVTsORQMPe_UttJFAxIYOKxSuMXI4p7tlPWzKjeE-bX4EpjNRBSmO0RlfPHEq3B5u50WutVNpNC3QhXtl67eTQdjESw7zoVJlFnxd-BVLNjqs2jspeqsEECD2uAj5lmoiH9hDsgp-n64xRByUHco"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Law Firms</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">NLP-based contract analysis and automated legal research systems to accelerate discovery.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Retail -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A 3D isometric shopping bag with a digital QR code and floating data icons. The style is modern commerce, featuring vibrant blue accents and clean geometric shapes on a white base." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv7puXxfU8x_PBUZC_U1oOjRdCquJ1HqTfq2kqnfvXI-SGQpr5fLNCS5nybbmmXB6_8dgVavabwMg6ONYqFUfmFo0QVkV8b3TqnT0u_AtxXFy5l0X1QA2Ghl3oYD5JTMyfxmzLqDtFtb9SzxtlDTjx0KNnpQpztfu7w2BjGqS-keiPtmXtxkLpTqMOmBJKpK-bzWGbz8DkCsapbGFuYYHiAJmVmtVE5K1REcETEi5vk85IwShgrsxHm4Bl_lphlbsjGFDNNBnos6U"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Retail</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Dynamic pricing engines and personalized e-commerce recommendation models.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Creators -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="An isometric 3D microphone and a camera lens surrounded by digital sparkles. The style is energetic and creative, using a purple-to-blue gradient and high-gloss textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxJYr3uXMXcYlpZI2iKEcY6FSI0d1nIzbMc4TGxr-y9-u53ZlUx5npWBrOIM2Y1sEqu2TzRDHpUcJe6g_ZP4YrHaAuYXO0Ze8zJvcZXlRr616J9acaOAhn1S7-qHIsLsHFnIBr6C_mzaQ20FtwRG1-iUcAkLRt4ilftYiTonZmfLTtlOTP3jRgn5Af5d0nRoLo8RNOAoa0ALHP1FyCevIZG7STxYtzNuw2RKBLLhuxwnv8bAPYxBtI0szwqAieAqS1wPc2QTsxZyE"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Creators</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Generative content tools and automated editing workflows to amplify creative output.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Agencies -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A 3D isometric representation of several interconnected gearboxes and a glowing lightbulb. The style is collaborative and technical, emphasizing precision with a white and primary blue palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr2doGaYhDmCqgJC2I90_BdGBDoURLnaYcv-2wQVgFnWkheKXodShHbJ_oU9mOd9j5sMR-93oaP1O-_RLcXNTLk9Ug7_dy0hjqWMAD68LORglYmN5x52_GN0e0ofIH-Vv4wCuQ_k8eM1vUtkerz26CSUxs-PYyNNYIF3uP4tR5DrBe2-VrgkKZs2l3QNjGGqGBLTTlfaXxDYH_zhedZem26kCdkXD5o21-n1PEi9Ysd3kqxpc5uEzuhq7Fkml95JPr24-Dlofr46A"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Agencies</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">White-label AI solutions and project orchestration dashboards for client delivery.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Small Businesses -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="An isometric 3D storefront with a digital Wi-Fi signal. The aesthetic is friendly and approachable, using a clean white base with soft blue and grey accent colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT6tN3hpHItEzYATPg8OfxTaHxXBvuoeWfidubCc2W7CxpO5Rw8BSmYrtExjrlDIUFgXSxO2c004Pp0sUn1LXoyEdoyrc0GFRwUj_lL_RPI4Gx5q7UgXKnJFb7Xf4MNiphj4w3in7YRsXMqDJYZeCLJdLriUD-tThmYf9wBg19MbO2-hT5XExV1wjMYt83CdipGd7WtsJQZV9qAIyfJOyii64aF57Ahch5Q0jjoB9euZ9E594oRlEkjOX94UI-RGVxYba5nRoHdZ8"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Small Businesses</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Affordable CRM automation and 24/7 AI customer service bots for local growth.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Startups -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 card-hover flex flex-col justify-between group">
+<div>
+<div class="w-16 h-16 mb-md bg-primary-container/10 rounded-lg flex items-center justify-center">
+<img class="w-12 h-12 object-contain" data-alt="A 3D isometric rocket ship launching from a digital platform. The visual is high-momentum and sleek, featuring a primary blue glow and a modern minimalist finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWZvctDvOr_JbMSKJf5buAZxhZIYKq8Ly7nf8NqATs-bGIUmfKarGjE1dMtXrPRju6PoGfzLCOinPiCjXlOMp3O7huKqFh30sHjd5lX-XoiwPoQ_sO8_axmMsUC0571SnG_9diAf-47DI2weK7qElGyNtRGpczIjuHZyinBhtbSzusTC4DGXN9rwJEevdqzHzGUhBVm7O-IK5ORN2XLqAdCgT2A2g02FSp7eC5v8KAuV0N7_itHU6pJhQCmnDFORJDh9TzwPlgDpQ"/>
+</div>
+<h3 class="font-headline-md text-xl font-bold mb-sm">Startups</h3>
+<p class="text-on-surface-variant mb-md leading-relaxed">Rapid MVP development and scalable infrastructure for tech-first disruptors.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group-hover:gap-2 transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Custom Solution CTA -->
+<section class="py-section px-lg relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 opacity-40"></div>
+<div class="max-w-container_max mx-auto bg-surface-container-lowest border border-outline-variant/40 rounded-3xl p-xl lg:p-xxl relative z-10 text-center">
+<div class="max-w-2xl mx-auto">
+<h2 class="font-headline-md text-headline-md mb-md">Don't see your industry?</h2>
+<p class="text-body-lg text-on-surface-variant mb-lg">
+                        We thrive on solving unique, high-complexity problems that don't fit into a standard box. Our team specializes in engineering bespoke AI architectures from the ground up.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-md justify-center">
+<button class="primary-gradient-btn text-white px-xl py-md rounded-xl font-body-md font-bold">
+                            Let's build a custom solution
+                        </button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest transition-colors px-xl py-md rounded-xl font-body-md font-semibold text-on-surface">
+                            Speak to an Architect
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-bright border-t border-outline-variant/20 pt-xxl">
+<div class="max-w-container_max mx-auto px-lg pb-xxl grid grid-cols-1 md:grid-cols-4 gap-lg">
+<div class="md:col-span-1">
+<span class="font-headline-md text-headline-md font-extrabold text-on-surface block mb-md">FRAMEBYGIRJU</span>
+<p class="text-on-surface-variant text-body-md mb-lg">Designing the next generation of intelligent software for global leaders.</p>
+<div class="flex gap-md">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-md">Company</h4>
+<ul class="space-y-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Process</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Portfolio</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-md">Resources</h4>
+<ul class="space-y-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">AI Insights</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Case Studies</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Whitepapers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-md">Newsletter</h4>
+<p class="text-on-surface-variant text-sm mb-md">Stay updated on the latest AI trends.</p>
+<form class="flex flex-col gap-sm focus-within:ring-2 focus-within:ring-primary rounded-lg p-1">
+<input class="bg-surface-container-high border-none rounded-lg p-md text-sm focus:ring-0" placeholder="Email Address" type="email"/>
+<button class="primary-gradient-btn text-white py-sm rounded-lg font-bold text-sm">Subscribe</button>
+</form>
+</div>
+</div>
+<div class="border-t border-outline-variant/10 py-md">
+<div class="max-w-container_max mx-auto px-lg flex flex-col md:flex-row justify-between items-center gap-md">
+<span class="text-on-surface-variant text-sm">© 2024 FRAMEBYGIRJU AI Software Studio. All rights reserved.</span>
+<div class="flex gap-lg">
+<a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">Cookie Policy</a>
+<a class="text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">Security</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and scroll effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card-hover');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            cards.forEach(card => {
+                card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700', 'ease-out');
+                observer.observe(card);
+            });
+        });
+    </script>
+</body></html>

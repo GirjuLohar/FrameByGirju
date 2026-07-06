@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FRAMEBYGIRJU | AI Software Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#455064",
+                        "on-secondary-fixed-variant": "#5600ca",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "tertiary-container": "#5d687d",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed": "#23005c",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-fixed": "#d8e3fb",
+                        "outline-variant": "#c3c5d9",
+                        "on-primary-fixed": "#001551",
+                        "on-tertiary-fixed": "#111c2d",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#bcc7de",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#004dea",
+                        "on-surface": "#191c1e",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "outline": "#737688",
+                        "background": "#f7f9fb",
+                        "secondary-container": "#6e04ff",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#dde8ff",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#434656",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#e9ddff",
+                        "primary-container": "#0055ff",
+                        "on-secondary-container": "#ddcdff",
+                        "on-primary": "#ffffff",
+                        "primary": "#0041c8",
+                        "on-error-container": "#93000a",
+                        "surface": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "on-primary-container": "#e3e6ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#5300c4",
+                        "on-primary-fixed-variant": "#0039b3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "32px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "container_max": "1280px",
+                        "section": "96px",
+                        "xs": "8px",
+                        "xl": "48px",
+                        "sm": "16px",
+                        "xxl": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "display-xl": ["Manrope"],
+                        "code-sm": ["JetBrains Mono"],
+                        "headline-md": ["Manrope"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "code-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #0055ff 0%, #5300c4 100%);
+            box-shadow: 0 4px 14px 0 rgba(0, 85, 255, 0.39);
+            transition: all 0.3s ease;
+        }
+        .primary-gradient-btn:hover {
+            box-shadow: 0 6px 20px rgba(0, 85, 255, 0.45);
+            transform: translateY(-2px);
+            filter: saturate(1.2);
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .isometric-lift {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+        .isometric-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(30, 41, 59, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 85, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm px-lg py-sm">
+<div class="max-w-container_max mx-auto flex justify-between items-center">
+<div class="flex items-center gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">FRAMEBYGIRJU</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#services">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#solutions">Solutions</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#portfolio">Portfolio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#process">Process</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#resources">Resources</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="primary-gradient-btn px-lg py-sm rounded-full text-white font-bold text-body-md flex items-center gap-xs">
+                    Get Started
+                    <span class="material-symbols-outlined !text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-xxl">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden py-section">
+<div class="max-w-container_max mx-auto px-lg grid grid-cols-1 lg:grid-cols-2 gap-xl items-center relative z-10">
+<div class="space-y-lg">
+<div class="inline-flex items-center gap-sm px-md py-xs bg-primary/5 rounded-full border border-primary/10">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-label-caps font-label-caps text-primary tracking-widest">AI-POWERED • FUTURE-READY • HUMAN-FIRST</span>
+</div>
+<h1 class="font-display-xl text-display-xl tracking-tight leading-tight">
+                        We Build <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">AI-Powered</span> Digital Solutions
+                    </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl">
+                        From intelligent automation to scalable enterprise software — we help businesses innovate, automate, and grow with state-of-the-art technology.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-md pt-md">
+<button class="primary-gradient-btn px-xl py-md rounded-full text-white font-bold text-body-lg flex items-center justify-center gap-sm">
+                            Book a Free Consultation
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-xl py-md rounded-full border border-outline text-on-surface font-bold text-body-lg hover:bg-surface-container transition-all flex items-center justify-center gap-sm">
+                            Explore Services
+                            <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/10 rounded-full blur-3xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+<img class="relative w-full h-auto drop-shadow-2xl" data-alt="A premium 3D isometric illustration of a futuristic AI data center and neural network core. Glowing blue and purple circuit lines connect floating glass server modules and holographic displays showing data visualizations. The background is clean white with soft ambient occlusion shadows, creating a high-end enterprise software studio aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpArvuPkfEYLQmKUeupxfnyn_rDf8frdJ7G3kBzZYD-rg40HYpON1pf3dmzuRrAs_FiGHml0G7-MzaQtV71hhXvJWAO6pY5rVhkfMDbVa6PsORpD7C1z55SniF3tuh090fAh8h-tKV0H_bc8hTxDZVJiguss5-Hv30NbgVd2qwIIXPY_1v8pKf7dGd2pvOsdaZLg_3gzP12O77ZVQXEDnu6v03UOdFs1ERX6ZAyjMX1SAIgVnn0zekUHOyBpJaBq9y17WYdEOMcEE"/>
+</div>
+</div>
+<!-- Background Decorative Element -->
+<div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -z-10"></div>
+</section>
+<!-- Stats Section -->
+<section class="bg-surface-container-low py-xl border-y border-outline-variant/30">
+<div class="max-w-container_max mx-auto px-lg">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-lg">
+<div class="flex flex-col items-center text-center space-y-xs">
+<span class="font-display-xl text-headline-lg text-primary">100%</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Client Focused</span>
+</div>
+<div class="flex flex-col items-center text-center space-y-xs">
+<span class="font-display-xl text-headline-lg text-primary">250+</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Solutions Built</span>
+</div>
+<div class="flex flex-col items-center text-center space-y-xs">
+<span class="font-display-xl text-headline-lg text-primary">12ms</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Avg. AI Latency</span>
+</div>
+<div class="flex flex-col items-center text-center space-y-xs">
+<span class="font-display-xl text-headline-lg text-primary">24/7</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Ongoing Support</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-section" id="services">
+<div class="max-w-container_max mx-auto px-lg">
+<div class="text-center mb-xxl space-y-md">
+<span class="text-label-caps font-label-caps text-primary tracking-[0.2em]">WHAT WE DO</span>
+<h2 class="font-headline-lg text-headline-lg">Digital Solutions That Drive Real Impact</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Service Card 1 -->
+<div class="bg-white p-xl rounded-xl border border-outline-variant/30 isometric-lift group">
+<div class="w-16 h-16 bg-primary/5 rounded-lg flex items-center justify-center mb-lg group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px]">smart_toy</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">AI Chatbots</h3>
+<p class="text-on-surface-variant mb-lg">Intelligent chatbots that engage, support, and convert your customers 24/7 with human-like precision.</p>
+<a class="inline-flex items-center gap-xs text-primary font-bold hover:gap-sm transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+</a>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-white p-xl rounded-xl border border-outline-variant/30 isometric-lift group">
+<div class="w-16 h-16 bg-secondary/5 rounded-lg flex items-center justify-center mb-lg group-hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-secondary text-[32px]">memory</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">AI Automation</h3>
+<p class="text-on-surface-variant mb-lg">Automate complex workflows and eliminate repetitive tasks to save significant time and operational costs.</p>
+<a class="inline-flex items-center gap-xs text-secondary font-bold hover:gap-sm transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+</a>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-white p-xl rounded-xl border border-outline-variant/30 isometric-lift group">
+<div class="w-16 h-16 bg-primary-container/5 rounded-lg flex items-center justify-center mb-lg group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary-container text-[32px]">language</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Web Applications</h3>
+<p class="text-on-surface-variant mb-lg">Custom web platforms built for high performance, infinite scalability, and rapid business growth.</p>
+<a class="inline-flex items-center gap-xs text-primary-container font-bold hover:gap-sm transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+</a>
+</div>
+<!-- Service Card 4 -->
+<div class="bg-white p-xl rounded-xl border border-outline-variant/30 isometric-lift group">
+<div class="w-16 h-16 bg-error/5 rounded-lg flex items-center justify-center mb-lg group-hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-error text-[32px]">phone_iphone</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Mobile Apps</h3>
+<p class="text-on-surface-variant mb-lg">High-performance native and cross-platform mobile applications for iOS &amp; Android that users truly love.</p>
+<a class="inline-flex items-center gap-xs text-error font-bold hover:gap-sm transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+</a>
+</div>
+<!-- Service Card 5 -->
+<div class="bg-white p-xl rounded-xl border border-outline-variant/30 isometric-lift group">
+<div class="w-16 h-16 bg-tertiary/5 rounded-lg flex items-center justify-center mb-lg group-hover:bg-tertiary/10 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[32px]">cloud_sync</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">SaaS Development</h3>
+<p class="text-on-surface-variant mb-lg">Scalable, multi-tenant SaaS products designed to solve real market problems and scale your revenue.</p>
+<a class="inline-flex items-center gap-xs text-tertiary font-bold hover:gap-sm transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+</a>
+</div>
+<!-- Service Card 6 -->
+<div class="bg-white p-xl rounded-xl border border-outline-variant/30 isometric-lift group">
+<div class="w-16 h-16 bg-primary/5 rounded-lg flex items-center justify-center mb-lg group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px]">code_blocks</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Custom Software</h3>
+<p class="text-on-surface-variant mb-lg">Tailored software engineering solutions specifically designed to fit your unique and evolving business needs.</p>
+<a class="inline-flex items-center gap-xs text-primary font-bold hover:gap-sm transition-all" href="#">
+                            Learn More <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Timeline -->
+<section class="py-section bg-surface-container-lowest overflow-hidden" id="process">
+<div class="max-w-container_max mx-auto px-lg">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xxl items-center">
+<div>
+<span class="text-label-caps font-label-caps text-primary tracking-[0.2em]">OUR APPROACH</span>
+<h2 class="font-headline-lg text-headline-lg mt-md mb-lg">A Proven Process.<br/><span class="text-primary">Real Results.</span></h2>
+<p class="text-body-lg text-on-surface-variant mb-xl max-w-lg">We follow a collaborative, transparent, and agile process to deliver exceptional software that drives long-term success for your organization.</p>
+<div class="space-y-lg relative">
+<!-- Vertical line -->
+<div class="absolute left-6 top-4 bottom-4 w-px bg-outline-variant/50"></div>
+<div class="flex gap-lg relative">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0 z-10 shadow-lg shadow-primary/20">01</div>
+<div>
+<h4 class="font-headline-md text-body-lg font-bold">Discover &amp; Plan</h4>
+<p class="text-on-surface-variant">We understand your business challenges, define goals, and create a comprehensive technical roadmap.</p>
+</div>
+</div>
+<div class="flex gap-lg relative">
+<div class="w-12 h-12 rounded-full bg-white border-2 border-primary flex items-center justify-center text-primary font-bold shrink-0 z-10">02</div>
+<div>
+<h4 class="font-headline-md text-body-lg font-bold">Design &amp; Prototype</h4>
+<p class="text-on-surface-variant">Our team creates intuitive UI/UX designs and interactive prototypes to visualize the perfect solution.</p>
+</div>
+</div>
+<div class="flex gap-lg relative">
+<div class="w-12 h-12 rounded-full bg-white border-2 border-primary flex items-center justify-center text-primary font-bold shrink-0 z-10">03</div>
+<div>
+<h4 class="font-headline-md text-body-lg font-bold">Build &amp; Integrate</h4>
+<p class="text-on-surface-variant">We build scalable, secure, and high-performance solutions using modern, clean code practices.</p>
+</div>
+</div>
+<div class="flex gap-lg relative">
+<div class="w-12 h-12 rounded-full bg-white border-2 border-primary flex items-center justify-center text-primary font-bold shrink-0 z-10">04</div>
+<div>
+<h4 class="font-headline-md text-body-lg font-bold">Deploy &amp; Support</h4>
+<p class="text-on-surface-variant">We deploy, monitor, and continuously optimize for long-term success and technological edge.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -inset-10 bg-primary/5 rounded-full blur-3xl"></div>
+<img class="relative z-10 w-full h-auto" data-alt="A clean, minimalist 3D isometric representation of a product development process. It shows floating UI screens, colorful 3D blocks being assembled by robotic arms, and a rocket ship launching from a platform. The aesthetic is clinical white with vibrant electric blue and purple accents, high-key lighting, and soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpnuttAOtKUvQUenKDSAMjPD4ev8oAff5_M-S6a95xjrP9bOj52NBOm0CjFgv2FSPEV8aMKDujMakuTIPkRXu1BHOygxJCGmpbhn7PVG1xFSV27mdiiFo5FubCySm_VsOGErGjhJC8J88xpmsooN34YBX9DZWbw4BB-Xyxh-K5gxVGxzPDnkFMioyJoo3wo5AlsXt_5W7nTqq-XJojTc3ad027dM1lfii7OTslOg7u5hfuMda6oCTZ9xAMplZCSXMBAf6G9a9cja8"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Tech Stack -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-container_max mx-auto px-lg">
+<div class="text-center mb-lg">
+<span class="text-label-caps font-label-caps text-on-surface-variant opacity-70">TRUSTED TECH STACK</span>
+</div>
+<div class="flex flex-wrap justify-center items-center gap-xl opacity-60 grayscale hover:grayscale-0 transition-all">
+<div class="flex items-center gap-xs font-bold text-headline-md">React</div>
+<div class="flex items-center gap-xs font-bold text-headline-md">Next.js</div>
+<div class="flex items-center gap-xs font-bold text-headline-md">OpenAI</div>
+<div class="flex items-center gap-xs font-bold text-headline-md">AWS</div>
+<div class="flex items-center gap-xs font-bold text-headline-md">Python</div>
+<div class="flex items-center gap-xs font-bold text-headline-md">TypeScript</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Preview -->
+<section class="py-section" id="portfolio">
+<div class="max-w-container_max mx-auto px-lg">
+<div class="flex flex-col md:flex-row justify-between items-end mb-xxl gap-md">
+<div class="space-y-md">
+<span class="text-label-caps font-label-caps text-primary tracking-[0.2em]">PORTFOLIO</span>
+<h2 class="font-headline-lg text-headline-lg">Impactful Digital Products</h2>
+</div>
+<button class="px-lg py-sm rounded-full border border-outline font-bold hover:bg-surface-container transition-all">View All Projects</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-surface-container mb-md aspect-video">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An isometric 3D device mockup showing a complex financial dashboard on a sleek tablet. The interface features vibrant blue and purple charts, glowing data points, and a clean white glassmorphism design. The tablet is floating in a minimalist white space with soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTb5aOEtbgPu2d_OBGhhig80wWJjKgz7RXV3-o-36fHSe_yCz8eqYxvpRERCikhfUs8pj5LP-HA96jPEdb7Djao843LW0MGfCM8C8AfVE4_d_6XMm-2uTOkm9k4ehF6qse0ypDyU_jWh_D4lY7sj6nh1FaqkmcIkg4uRDUUJBOTNPjKixI7yOHksexg8b7xHCw8sewpPWDi1yk3GizP7vsyooWeUcQxSI2T7lHLhPkNbcRVdq2ybnw7osSSg7hGVpeUyCvIYmZ1hw"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-white text-primary px-lg py-sm rounded-full font-bold shadow-xl">View Case Study</span>
+</div>
+</div>
+<h4 class="font-headline-md text-headline-md">Fintech AI Assistant</h4>
+<p class="text-on-surface-variant">Intelligent wealth management platform with predictive analytics.</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-surface-container mb-md aspect-video">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An isometric 3D device mockup of a medical imaging software on a high-end desktop monitor. The screen shows detailed 3D anatomy scans with holographic diagnostic overlays and a minimalist sidebar. The setting is clean, modern, and clinical with soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtmAAywt-72gq1TLs-sSJ16h6kjcdfXjO4JXtPWoEVdJVcEmInQvPRvGhB2OQRkzaOpMcD_6tJoj-mmmvd0WWRTBwoN9SutRG5ngDAWqoX547rxKmY-JOltcBsl1FcVyyRWnPHFdrPknvCIXagLUBNqx2D_6y2ZEQH2UMLhj7mAoccgjWgl4z4qywDWaUuvE_bVIFqBCEuEEak7DusyT61Lk2F0ZYXi0d7jJyc5TBwBvPxuXM2yHaUKeVdDPMv8vXLPWstRGZjCFY"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-white text-primary px-lg py-sm rounded-full font-bold shadow-xl">View Case Study</span>
+</div>
+</div>
+<h4 class="font-headline-md text-headline-md">HealthTech Diagnostic Core</h4>
+<p class="text-on-surface-variant">Machine learning powered diagnostic tools for modern radiology.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-section bg-surface-container-low">
+<div class="max-w-3xl mx-auto px-lg">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg">Frequently Asked Questions</h2>
+</div>
+<div class="space-y-md">
+<div class="bg-white rounded-lg border border-outline-variant/30 overflow-hidden">
+<button class="w-full px-lg py-md text-left flex justify-between items-center group" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-bold text-body-lg">How long does a typical AI project take?</span>
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">add</span>
+</button>
+<div class="px-lg py-md text-on-surface-variant border-t border-outline-variant/20 hidden">
+                            Typical projects range from 8 to 16 weeks depending on complexity, data availability, and specific feature requirements.
+                        </div>
+</div>
+<div class="bg-white rounded-lg border border-outline-variant/30 overflow-hidden">
+<button class="w-full px-lg py-md text-left flex justify-between items-center group" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-bold text-body-lg">Do you provide post-launch support?</span>
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">add</span>
+</button>
+<div class="px-lg py-md text-on-surface-variant border-t border-outline-variant/20 hidden">
+                            Yes, we offer flexible maintenance packages and dedicated 24/7 support to ensure your system remains performant and secure.
+                        </div>
+</div>
+<div class="bg-white rounded-lg border border-outline-variant/30 overflow-hidden">
+<button class="w-full px-lg py-md text-left flex justify-between items-center group" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-bold text-body-lg">Can you integrate with our existing stack?</span>
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">add</span>
+</button>
+<div class="px-lg py-md text-on-surface-variant border-t border-outline-variant/20 hidden">
+                            Our team specializes in creating seamless integrations with legacy systems and modern cloud architectures using secure APIs.
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-section">
+<div class="max-w-container_max mx-auto px-lg">
+<div class="relative bg-inverse-surface rounded-xxl p-xl md:p-xxl overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-md">Ready to Innovate?</h2>
+<p class="text-body-lg text-surface-variant/80 mb-lg">Let's discuss how AI can transform your business processes and unlock new growth opportunities.</p>
+<div class="flex items-center gap-md">
+<div class="flex -space-x-3">
+<div class="w-12 h-12 rounded-full border-2 border-inverse-surface bg-surface-dim"></div>
+<div class="w-12 h-12 rounded-full border-2 border-inverse-surface bg-surface-container-high"></div>
+<div class="w-12 h-12 rounded-full border-2 border-inverse-surface bg-surface-variant"></div>
+</div>
+<span class="text-white font-bold">Join 50+ innovative partners</span>
+</div>
+</div>
+<div class="bg-white rounded-xl p-lg shadow-2xl">
+<form class="space-y-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="text-label-caps font-label-caps text-on-surface-variant">FULL NAME</label>
+<input class="w-full p-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-caps font-label-caps text-on-surface-variant">EMAIL ADDRESS</label>
+<input class="w-full p-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="john@company.com" type="email"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="text-label-caps font-label-caps text-on-surface-variant">INTERESTED IN</label>
+<select class="w-full p-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+<option>AI Chatbots</option>
+<option>Custom SaaS</option>
+<option>Automation</option>
+<option>Web Development</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="text-label-caps font-label-caps text-on-surface-variant">TELL US ABOUT YOUR PROJECT</label>
+<textarea class="w-full p-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Briefly describe your goals..." rows="3"></textarea>
+</div>
+<button class="w-full primary-gradient-btn py-md rounded-lg text-white font-bold text-body-lg" type="submit">
+                                    Get My Free Proposal
+                                </button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-bright dark:bg-inverse-surface border-t border-outline-variant/20 pt-xxl pb-lg">
+<div class="max-w-container_max mx-auto px-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-xxl">
+<div class="space-y-md">
+<span class="font-headline-md text-headline-md font-extrabold text-on-surface dark:text-surface-bright">FRAMEBYGIRJU</span>
+<p class="text-on-surface-variant dark:text-on-tertiary-fixed-variant">Pioneering AI software solutions for the next generation of digital-first enterprises.</p>
+</div>
+<div class="space-y-md">
+<h5 class="font-bold text-on-surface dark:text-surface-bright">Services</h5>
+<ul class="space-y-sm">
+<li><a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors" href="#">AI Consulting</a></li>
+<li><a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors" href="#">Custom Software</a></li>
+<li><a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors" href="#">Cloud Architecture</a></li>
+</ul>
+</div>
+<div class="space-y-md">
+<h5 class="font-bold text-on-surface dark:text-surface-bright">Company</h5>
+<ul class="space-y-sm">
+<li><a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors" href="#">Portfolio</a></li>
+<li><a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="space-y-md">
+<h5 class="font-bold text-on-surface dark:text-surface-bright">Stay Updated</h5>
+<div class="flex gap-xs">
+<input class="w-full bg-surface-container border-none rounded-lg focus:ring-1 focus:ring-primary text-sm px-md" placeholder="Email" type="email"/>
+<button class="bg-primary text-white p-sm rounded-lg hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-xl border-t border-outline-variant/10 gap-md">
+<span class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-fixed-variant">© 2024 FRAMEBYGIRJU AI Software Studio. All rights reserved.</span>
+<div class="flex gap-lg">
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md font-body-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md font-body-md" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        // Simple animation for numbers when in viewport
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body></html>
